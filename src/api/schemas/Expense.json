@@ -1,0 +1,48 @@
+{
+  "name": "Expense",
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "description": "Categoria: terapia, transporte, medicacao, educacao, adaptacao, outros"
+    },
+    "subcategory": {
+      "type": "string",
+      "description": "Subcategoria opcional (ex: fonoaudiologia, uso continuo)"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Valor em R$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data do gasto"
+    },
+    "is_recurring": {
+      "type": "boolean",
+      "description": "Se é uma despesa recorrente"
+    },
+    "origin": {
+      "type": "string",
+      "description": "Origem do lancamento: chat, ocr, manual, repeat"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observacoes sobre o gasto"
+    },
+    "month_year": {
+      "type": "string",
+      "description": "Mes-ano no formato YYYY-MM para agrupamento"
+    },
+    "receipt_url": {
+      "type": "string",
+      "description": "URL do recibo foto se aplicavel"
+    }
+  },
+  "required": [
+    "category",
+    "amount",
+    "date"
+  ]
+}

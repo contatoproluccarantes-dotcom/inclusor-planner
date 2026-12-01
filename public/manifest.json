@@ -1,0 +1,9 @@
+{
+  "name": "Inclusor Planner",
+  "short_name": "Planner",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7c3aed",
+  "icons": [{ "src": "/brand/inclusor-icon.png", "sizes": "512x512", "type": "image/png" }]
+}

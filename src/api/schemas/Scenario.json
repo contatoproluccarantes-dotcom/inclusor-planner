@@ -1,0 +1,41 @@
+{
+  "name": "Scenario",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome do cenário salvo"
+    },
+    "monthly_contribution": {
+      "type": "number",
+      "description": "Aporte mensal no cenário (R$)"
+    },
+    "income_change": {
+      "type": "number",
+      "description": "Variação de renda mensal (+/- R$)"
+    },
+    "new_expense": {
+      "type": "number",
+      "description": "Nova despesa mensal recorrente (R$)"
+    },
+    "unexpected_expense": {
+      "type": "number",
+      "description": "Despesa inesperada única (R$)"
+    },
+    "duration_months": {
+      "type": "number",
+      "description": "Duração do cenário em meses"
+    },
+    "horizon_years": {
+      "type": "number",
+      "description": "Horizonte de projeção em anos"
+    },
+    "preset_type": {
+      "type": "string",
+      "description": "Tipo do preset: perda_renda, guardar_mais, nova_terapia, escola_aumentou, despesa_inesperada, renda_extra, personalizado"
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

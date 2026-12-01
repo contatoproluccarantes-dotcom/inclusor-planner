@@ -1,0 +1,25 @@
+{
+  "name": "Achievement",
+  "type": "object",
+  "properties": {
+    "unlocked_badges": {
+      "type": "array",
+      "description": "Badges desbloqueadas pelo usuário",
+      "items": {
+        "type": "object",
+        "properties": {
+          "badge_id": {
+            "type": "string"
+          },
+          "unlocked_date": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "last_checked": {
+      "type": "string"
+    }
+  },
+  "required": []
+}

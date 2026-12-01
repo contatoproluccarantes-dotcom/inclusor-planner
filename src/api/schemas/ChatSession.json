@@ -1,0 +1,151 @@
+{
+  "name": "ChatSession",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "ID único da sessão (para usuários anônimos)"
+    },
+    "messages": {
+      "type": "array",
+      "description": "Histórico de mensagens da conversa",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "content": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "collected_data": {
+      "type": "object",
+      "description": "Dados coletados durante a entrevista",
+      "properties": {
+        "child_name": {
+          "type": "string"
+        },
+        "child_age": {
+          "type": "number"
+        },
+        "disability_type": {
+          "type": "string"
+        },
+        "disability_severity": {
+          "type": "string"
+        },
+        "family_income": {
+          "type": "number"
+        },
+        "total_expenses": {
+          "type": "number"
+        },
+        "disability_expenses": {
+          "type": "number"
+        },
+        "therapy_costs": {
+          "type": "number"
+        },
+        "medication_costs": {
+          "type": "number"
+        },
+        "transport_costs": {
+          "type": "number"
+        },
+        "equipment_costs": {
+          "type": "number"
+        },
+        "state": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "concerns_home_adaptation": {
+          "type": "boolean"
+        },
+        "concerns_education": {
+          "type": "boolean"
+        },
+        "concerns_adult_care": {
+          "type": "boolean"
+        },
+        "concerns_retirement": {
+          "type": "boolean"
+        },
+        "investment_capacity": {
+          "type": "number"
+        }
+      }
+    },
+    "plan_result": {
+      "type": "object",
+      "description": "Resultado do plano financeiro gerado",
+      "properties": {
+        "monthly_savings_needed": {
+          "type": "number"
+        },
+        "projections_by_category": {
+          "type": "object"
+        },
+        "portfolio_suggestion": {
+          "type": "array"
+        },
+        "total_30year_projection": {
+          "type": "number"
+        },
+        "generated_at": {
+          "type": "string"
+        }
+      }
+    },
+    "interview_stage": {
+      "type": "string",
+      "enum": [
+        "welcome",
+        "child_data",
+        "financial_data",
+        "regional",
+        "concerns",
+        "generating",
+        "results"
+      ],
+      "default": "welcome"
+    },
+    "is_complete": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

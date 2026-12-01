@@ -1,0 +1,43 @@
+{
+  "name": "PostParentsPlan",
+  "type": "object",
+  "properties": {
+    "checklist_items": {
+      "type": "array",
+      "description": "Itens do checklist de planejamento de longo prazo",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "nao_iniciado",
+              "em_andamento",
+              "concluido",
+              "precisa_orientacao",
+              "falar_advogado"
+            ],
+            "default": "nao_iniciado"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "updated_date": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "progress": {
+      "type": "number",
+      "default": 0
+    },
+    "last_updated": {
+      "type": "string"
+    }
+  },
+  "required": []
+}

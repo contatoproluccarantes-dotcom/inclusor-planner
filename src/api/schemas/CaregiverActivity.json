@@ -1,0 +1,30 @@
+{
+  "name": "CaregiverActivity",
+  "type": "object",
+  "properties": {
+    "action_type": {
+      "type": "string",
+      "description": "Tipo: caregiver_invited, caregiver_accepted, permission_changed, access_revoked, plan_updated, expense_updated, milestone_updated, scenario_saved, comment_added, pos_pais_updated, achievement_unlocked"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descrição legível da atividade"
+    },
+    "caregiver_name": {
+      "type": "string",
+      "description": "Nome de quem fez a ação"
+    },
+    "module": {
+      "type": "string",
+      "description": "Módulo afetado: painel, despesas, escolar, direitos, timeline, simulacao, pos_pais, conquistas"
+    },
+    "action_data": {
+      "type": "object",
+      "description": "Dados adicionais da ação"
+    }
+  },
+  "required": [
+    "action_type",
+    "description"
+  ]
+}

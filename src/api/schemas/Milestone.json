@@ -1,0 +1,72 @@
+{
+  "name": "Milestone",
+  "type": "object",
+  "properties": {
+    "milestone_type": {
+      "type": "string",
+      "description": "Tipo: nascimento, inicio_acompanhamento, diagnostico, fonoaudiologia, terapia_ocupacional, psicologia, fisioterapia, neuropediatria, entrada_escola, troca_escola, adaptacao_pedagogica, medicacao, atendimento_especializado, transicao_adolescencia, transicao_vida_adulta, outro"
+    },
+    "label": {
+      "type": "string",
+      "description": "Titulo personalizado do marco"
+    },
+    "age": {
+      "type": "number",
+      "description": "Idade da crianca quando ocorreu (em anos, pode ser decimal)"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data real do marco"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "concluido",
+        "em_andamento",
+        "planejado"
+      ],
+      "default": "concluido"
+    },
+    "life_phase": {
+      "type": "string",
+      "description": "Fase: bebe, crianca, adolescencia, adulto"
+    },
+    "frequency": {
+      "type": "string",
+      "description": "Frequencia (ex: 2x por semana, mensal)"
+    },
+    "frequency_per_week": {
+      "type": "number",
+      "description": "Frequencia numerica por semana"
+    },
+    "monthly_cost": {
+      "type": "number",
+      "description": "Custo mensal em R$"
+    },
+    "session_cost": {
+      "type": "number",
+      "description": "Custo por sessao em R$"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observacoes sobre o marco"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "chat",
+        "manual"
+      ],
+      "default": "manual"
+    },
+    "is_recurring_cost": {
+      "type": "boolean",
+      "description": "Se o custo do marco e recorrente"
+    }
+  },
+  "required": [
+    "milestone_type",
+    "label"
+  ]
+}

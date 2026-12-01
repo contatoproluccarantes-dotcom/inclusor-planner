@@ -1,0 +1,297 @@
+{
+  "name": "UserPlan",
+  "type": "object",
+  "properties": {
+    "guardian_name": {
+      "type": "string",
+      "description": "Nome do responsável (pai, mãe ou cuidador) que criou a conta e o plano"
+    },
+    "user_role": {
+      "type": "string",
+      "description": "Quem o usuário é na história da pessoa apoiada (mãe, pai, avó, responsável, cuidador)"
+    },
+    "child_name": {
+      "type": "string",
+      "description": "Nome da criança ou pessoa com deficiência beneficiária do plano"
+    },
+    "child_age": {
+      "type": "number"
+    },
+    "disability_type": {
+      "type": "string"
+    },
+    "disability_severity": {
+      "type": "string"
+    },
+    "other_caregivers": {
+      "type": "string",
+      "description": "Quem mais participa do cuidado e das decisões"
+    },
+    "family_income": {
+      "type": "number"
+    },
+    "income_stability": {
+      "type": "string",
+      "description": "estável, instável, variável"
+    },
+    "total_expenses": {
+      "type": "number"
+    },
+    "disability_expenses": {
+      "type": "number"
+    },
+    "therapy_costs": {
+      "type": "number"
+    },
+    "medication_costs": {
+      "type": "number"
+    },
+    "transport_costs": {
+      "type": "number"
+    },
+    "equipment_costs": {
+      "type": "number"
+    },
+    "recurring_expenses": {
+      "type": "number",
+      "description": "Despesas recorrentes extras"
+    },
+    "unexpected_expenses": {
+      "type": "number",
+      "description": "Gastos inesperados relevantes"
+    },
+    "state": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "autonomy_level": {
+      "type": "string",
+      "description": "Grau de autonomia da pessoa apoiada"
+    },
+    "care_intensity": {
+      "type": "string",
+      "description": "leve, moderado ou intenso"
+    },
+    "has_emergency_reserve": {
+      "type": "boolean",
+      "description": "Família tem reserva de emergência"
+    },
+    "has_debt": {
+      "type": "boolean",
+      "description": "Família tem dívida, empréstimo ou risco de atraso"
+    },
+    "planning_horizon": {
+      "type": "string",
+      "description": "Horizonte de planejamento (1, 5, 10 anos)"
+    },
+    "concerns_home_adaptation": {
+      "type": "boolean"
+    },
+    "concerns_education": {
+      "type": "boolean"
+    },
+    "concerns_adult_care": {
+      "type": "boolean"
+    },
+    "concerns_retirement": {
+      "type": "boolean"
+    },
+    "investment_capacity": {
+      "type": "number"
+    },
+    "has_benefits": {
+      "type": "boolean"
+    },
+    "has_documents": {
+      "type": "boolean"
+    },
+    "monthly_savings_needed": {
+      "type": "number"
+    },
+    "projections_by_category": {
+      "type": "object"
+    },
+    "portfolio_suggestion": {
+      "type": "array"
+    },
+    "total_30year_projection": {
+      "type": "number"
+    },
+    "current_monthly_disability_costs": {
+      "type": "number"
+    },
+    "years_to_adulthood": {
+      "type": "number"
+    },
+    "diagnosis": {
+      "type": "string",
+      "enum": [
+        "verde",
+        "amarelo",
+        "laranja",
+        "vermelho"
+      ]
+    },
+    "diagnosis_reason": {
+      "type": "string",
+      "description": "Explicação simples do semáforo"
+    },
+    "interview_block": {
+      "type": "string",
+      "description": "Bloco atual da entrevista: identificacao, contexto, cuidado, financas, despesas, direitos, futuro, pos_pais, revisao"
+    },
+    "interview_progress": {
+      "type": "number",
+      "description": "Percentual de conclusão da entrevista (0-100)"
+    },
+    "basic_interview_complete": {
+      "type": "boolean",
+      "description": "Entrevista básica inicial concluída — painel liberado"
+    },
+    "last_event": {
+      "type": "string",
+      "description": "Último evento relatado que disparou recálculo"
+    },
+    "plan_version": {
+      "type": "number",
+      "description": "Versão do plano (incrementa a cada recálculo)"
+    },
+    "last_updated": {
+      "type": "string"
+    },
+    "messages_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "has_vehicle": {
+      "type": "boolean",
+      "description": "Família possui veículo"
+    },
+    "vehicle_interest": {
+      "type": "boolean",
+      "description": "Família tem interesse em comprar veículo adaptado"
+    },
+    "receives_bpc": {
+      "type": "boolean",
+      "description": "Família já recebe BPC/LOAS"
+    },
+    "person_works": {
+      "type": "boolean",
+      "description": "Pessoa apoiada trabalha ou tem renda própria"
+    },
+    "rights_needs_guidance": {
+      "type": "boolean",
+      "description": "Família precisa de orientação sobre direitos e benefícios"
+    },
+    "rights_priority_areas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Áreas prioritárias: escola, mobilidade, saude, trabalho, protecao_futura"
+    },
+    "benefit_statuses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "benefit_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "updated_date": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Status de cada benefício: nao_visto, ja_uso, quero_solicitar, nao_se_aplica, em_analise, concedido, negado, aguardando_documentos"
+    },
+    "school_situation": {
+      "type": "string",
+      "description": "Situação escolar atual: creche, escola_regular, escola_inclusiva, escola_especifica, escola_com_acompanhante, homeschooling, sem_rotina, nao_informado"
+    },
+    "education_option": {
+      "type": "string",
+      "description": "Opção educacional considerada: escola_tradicional, escola_com_acompanhante, escola_inclusiva, escola_especifica_pcd, homeschooling, ainda_nao_definido"
+    },
+    "education_reason": {
+      "type": "string",
+      "description": "Motivo da situação atual"
+    },
+    "education_needs_guidance": {
+      "type": "boolean",
+      "description": "Família precisa de orientação educacional"
+    },
+    "education_urgency": {
+      "type": "string",
+      "enum": [
+        "alta",
+        "media",
+        "baixa",
+        null
+      ],
+      "description": "Status de urgência da situação escolar"
+    },
+    "education_needs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Necessidades associadas: acompanhante, mediacao, apoio_pedagogico, transporte, adaptacao_curricular, materiais, comunicacao, suporte_terapeutico"
+    },
+    "education_tuition_cost": {
+      "type": "number",
+      "description": "Mensalidade escolar mensal em R$"
+    },
+    "education_transport_cost": {
+      "type": "number",
+      "description": "Custo de transporte escolar mensal em R$"
+    },
+    "education_materials_cost": {
+      "type": "number",
+      "description": "Materiais escolares mensal em R$"
+    },
+    "education_accompanying_cost": {
+      "type": "number",
+      "description": "Acompanhante/mediador escolar mensal em R$"
+    },
+    "education_pedagogical_cost": {
+      "type": "number",
+      "description": "Apoio pedagógico mensal em R$"
+    },
+    "education_adaptation_cost": {
+      "type": "number",
+      "description": "Adaptações curriculares ou de acessibilidade em R$"
+    },
+    "education_indirect_cost": {
+      "type": "number",
+      "description": "Custos indiretos ligados à educação em R$"
+    },
+    "education_next_action": {
+      "type": "string",
+      "description": "Próxima ação sugerida para a família"
+    },
+    "education_priority_flag": {
+      "type": "boolean",
+      "description": "Marcado como prioridade/dor futura da família"
+    }
+  },
+  "required": []
+}

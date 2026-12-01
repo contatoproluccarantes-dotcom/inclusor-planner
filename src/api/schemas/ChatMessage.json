@@ -1,0 +1,58 @@
+{
+  "name": "ChatMessage",
+  "type": "object",
+  "properties": {
+    "conversation_id": {
+      "type": "string",
+      "description": "ID da conversa (UserPlan ID) à qual a mensagem pertence"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "user",
+        "assistant",
+        "system"
+      ],
+      "description": "Role da mensagem: user, assistant ou system"
+    },
+    "content": {
+      "type": "string",
+      "description": "Conteúdo da mensagem"
+    },
+    "message_order": {
+      "type": "number",
+      "description": "Ordem da mensagem na conversa (0-indexed)"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Opções de resposta rápida exibidas com a mensagem (apenas assistant)"
+    },
+    "timestamp": {
+      "type": "string",
+      "description": "Timestamp ISO 8601 da mensagem"
+    }
+  },
+  "required": [
+    "conversation_id",
+    "role",
+    "content",
+    "message_order"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

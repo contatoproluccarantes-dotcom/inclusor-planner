@@ -1,0 +1,64 @@
+{
+  "name": "Caregiver",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome do cuidador convidado"
+    },
+    "email": {
+      "type": "string",
+      "description": "E-mail do cuidador"
+    },
+    "relation": {
+      "type": "string",
+      "description": "Relação: mãe, pai, avó, avô, tia, tio, irmã, irmão, parceiro, parceira, responsável, cuidador, outro"
+    },
+    "permission_level": {
+      "type": "string",
+      "enum": [
+        "somente_visualizacao",
+        "visualizacao_comentarios",
+        "edicao_limitada",
+        "edicao_completa"
+      ],
+      "default": "somente_visualizacao",
+      "description": "Nível de permissão do cuidador"
+    },
+    "invite_code": {
+      "type": "string",
+      "description": "Código único de convite"
+    },
+    "invite_status": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "aceito",
+        "revogado"
+      ],
+      "default": "pendente",
+      "description": "Status do convite"
+    },
+    "invited_by_id": {
+      "type": "string",
+      "description": "ID de quem convidou"
+    },
+    "plan_owner_id": {
+      "type": "string",
+      "description": "ID do dono do plano"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data de expiração do convite"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observações sobre o cuidador"
+    }
+  },
+  "required": [
+    "name",
+    "permission_level"
+  ]
+}
